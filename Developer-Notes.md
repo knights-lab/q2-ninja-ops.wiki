@@ -1,9 +1,12 @@
 # Installation
-Create a conda environment for QIIME2. We are currently using the October 2017 distribution
+Create a conda environment for QIIME2. We are currently using the February 2018 distribution [here](https://docs.qiime2.org/2018.2/install/native/#install-qiime-2-within-a-conda-environment).
 
 ```
-conda create -n ninja_ops --file https://data.qiime2.org/distro/core/qiime2-2017.10-conda-linux-64.txt
-source activate ninja_ops
+wget https://data.qiime2.org/distro/core/qiime2-2018.2-py35-linux-conda.yml
+conda env create -n qiime2-2018.2 --file qiime2-2018.2-py35-linux-conda.yml
+# OPTIONAL CLEANUP
+rm qiime2-2018.2-py35-linux-conda.yml
+source activate qiime2-2018.2
 ```
 
 Clone the repository for NINJA-OPs
@@ -33,6 +36,7 @@ Now we must install NINJA-OPS.
 ```
 conda install -q pytest-cov
 pip install -q flake8 coveralls
+# Make sure you have bioconda dependencies install
 conda install ninja_ops -c knights-lab 
 ```
 
